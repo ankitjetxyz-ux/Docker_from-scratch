@@ -315,3 +315,7 @@ git push -u origin main
 - [GitHub CLI manual](https://cli.github.com/manual/)
 
 This guide covers common practical commands rather than every Git subcommand and option. Use `git help <command>` for exhaustive reference.
+
+
+
+The topics like virtualisation and other hardware and vm will be added soon. 
