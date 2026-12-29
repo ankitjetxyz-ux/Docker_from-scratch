@@ -318,4 +318,148 @@ This guide covers common practical commands rather than every Git subcommand and
 
 
 
-The topics like virtualisation and other hardware and vm will be added soon. 
+Map lab -2 
+
+(Part 1-7)
+
+docker --version
+docker info
+
+docker pull python:3-alpine
+docker images
+
+mkdir -p hello-docker
+cd hello-docker
+
+cat > app.py <<'EOF'
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Hello(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Hello World\n")
+
+print("Running on port 8000", flush=True)
+
+HTTPServer(("0.0.0.0", 8000), Hello).serve_forever()
+EOF
+
+cat > Dockerfile <<'EOF'
+FROM python:3-alpine
+
+WORKDIR /app
+
+COPY app.py .
+
+EXPOSE 8000
+
+CMD ["python", "app.py"]
+EOF
+
+docker build -t hello-app .
+docker images
+
+docker rm -f hello 2>/dev/null || true
+
+docker run -d -p 8000:8000 --name hello hello-app
+
+docker ps
+docker logs hello
+
+sleep 2
+
+curl http://localhost:8000
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/d6587d53-d987-49a7-978b-6fc92a03d627" />
+
+<img width="1003" height="676" alt="image" src="https://github.com/user-attachments/assets/eb53eded-d58e-4e8a-bd10-ecac685ced12" />
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/ab925d96-9538-4829-a4a3-28c5127910ac" />
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/a076c60b-0227-49fe-a409-874c8bf5b1ea" />
+
+----------------------------------------------------------------------------
+
+Part (8-10)
+curl http://localhost:8000
+
+docker ps
+docker ps -a
+docker images
+docker logs hello
+
+docker stop hello
+docker start hello
+docker restart hello
+
+docker network create mynetwork
+docker network ls
+docker network connect mynetwork hello
+docker network inspect mynetwork
+
+docker run --rm --network mynetwork curlimages/curl http://hello:8000
+
+docker stop hello
+
+cat > compose.yaml <<'EOF'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+EOF
+
+docker compose up -d --build
+docker compose ps
+
+sleep 2
+
+curl http://localhost:8000
+
+docker compose logs
+docker compose down
+
+docker volume create mydata
+docker volume ls
+
+docker run --rm -v mydata:/data alpine sh -c "echo Hello > /data/test.txt"
+
+docker run --rm -v mydata:/data alpine cat /data/test.txt
+
+docker volume inspect mydata
+
+docker login
+
+read "DOCKER_USER?Enter Docker Hub username: "
+
+docker tag hello-app "$DOCKER_USER/hello-app:latest"
+docker push "$DOCKER_USER/hello-app:latest"
+
+docker login ghcr.io -u ankitjetxyz-ux
+
+docker tag hello-app ghcr.io/ankitjetxyz-ux/hello-app:latest
+docker push ghcr.io/ankitjetxyz-ux/hello-app:latest
+
+docker images
+docker ps -a
+docker network ls
+docker volume ls
+
+: 'Optional cleanup commands
+docker rm -f hello
+docker network rm mynetwork
+docker volume rm mydata
+docker rmi hello-app
+'
+--------------------------------------------------------------------------------
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/302fb9f6-2aa7-439c-b2b6-a3d765a34ef6" />
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/5f4cc31b-5347-43ff-bacc-d5d0854be126" />
+
+
+
+
+
+
+
