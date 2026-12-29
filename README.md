@@ -35,6 +35,7 @@ git remote add origin https://github.com/ankitjetxyz-ux/github-docker.git
 git push -u origin main
 ```
 <img width="1917" height="1007" alt="image" src="https://github.com/user-attachments/assets/b3014dca-1303-4d3a-92bf-2b5bebd543b4" />
+
 <img width="1917" height="1007" alt="image" src="https://github.com/user-attachments/assets/5871a67a-95ec-448c-b6be-d88313d46e52" />
 
 
@@ -375,9 +376,12 @@ curl http://localhost:8000
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/d6587d53-d987-49a7-978b-6fc92a03d627" />
 
+
 <img width="1003" height="676" alt="image" src="https://github.com/user-attachments/assets/eb53eded-d58e-4e8a-bd10-ecac685ced12" />
 
+
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/ab925d96-9538-4829-a4a3-28c5127910ac" />
+
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/a076c60b-0227-49fe-a409-874c8bf5b1ea" />
 
@@ -460,6 +464,7 @@ docker rmi hello-app
 
 ---
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/302fb9f6-2aa7-439c-b2b6-a3d765a34ef6" />
+
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/5f4cc31b-5347-43ff-bacc-d5d0854be126" />
 
