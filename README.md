@@ -1,4 +1,4 @@
-﻿# Git & GitHub — Complete Command Reference
+# Git & GitHub — Complete Command Reference
 
 A practical guide to Git and GitHub, from initial setup to everyday collaboration and recovery. Commands are suitable for Windows PowerShell unless otherwise noted.
 
@@ -318,10 +318,11 @@ This guide covers common practical commands rather than every Git subcommand and
 
 
 
-Map lab -2 
+## Map lab -2
 
-(Part 1-7)
+### (Part 1-7)
 
+```bash
 docker --version
 docker info
 
@@ -370,6 +371,7 @@ docker logs hello
 sleep 2
 
 curl http://localhost:8000
+```
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/d6587d53-d987-49a7-978b-6fc92a03d627" />
 
@@ -379,9 +381,11 @@ curl http://localhost:8000
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/a076c60b-0227-49fe-a409-874c8bf5b1ea" />
 
-----------------------------------------------------------------------------
+---
 
-Part (8-10)
+### Part (8-10)
+
+```bash
 curl http://localhost:8000
 
 docker ps
@@ -452,7 +456,9 @@ docker network rm mynetwork
 docker volume rm mydata
 docker rmi hello-app
 '
---------------------------------------------------------------------------------
+```
+
+---
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/302fb9f6-2aa7-439c-b2b6-a3d765a34ef6" />
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/5f4cc31b-5347-43ff-bacc-d5d0854be126" />
