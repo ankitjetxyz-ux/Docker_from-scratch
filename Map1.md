@@ -14,6 +14,7 @@ git config --global init.defaultBranch main
 git config --list
 git config --global --list
 ```
+dsjfldsajflksadjflksad jssklfjsdlfjasdklfasd fjdls fjasdl; fjklds fsdl fsdlk flsdk lsdkf slf salf sdlfds
 
 Use your GitHub email or GitHub-provided no-reply email. Git identity is not authentication. HTTPS pushes normally authenticate through Git Credential Manager or a personal access token, not your account password.
 
