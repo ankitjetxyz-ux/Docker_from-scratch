@@ -1352,3 +1352,8 @@ docker rmi hello-app
 
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/5f4cc31b-5347-43ff-bacc-d5d0854be126" />
+
+
+
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/e6bcde52-f82e-457e-809e-3b896aa716a1" />
